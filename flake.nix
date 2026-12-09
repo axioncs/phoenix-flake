@@ -39,7 +39,10 @@
               plugins = {
                 clear-urls.enable = true;
                 fakenitro.enable = false;
-                translate.settings.service = "google";
+                translate = {
+                  enable = true;
+                  settings.service = "google";
+                };
               };
             };
             home.username = "ci";

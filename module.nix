@@ -24,9 +24,9 @@ let
   pluginSubmodule = lib.types.submodule {
     options = {
       enable = mkOption {
-        type = types.nullOr types.bool;
-        default = null;
-        description = "Turn this plugin on or off. Null keeps the plugin's own default.";
+        type = types.bool;
+        default = false;
+        description = "Enable this plugin. Plugins are off unless enabled here.";
       };
 
       settings = mkOption {
@@ -74,11 +74,12 @@ in
       };
       default = { };
       description = ''
-        Sunbird plugins by name. Enabled plugins' bundles are linked into
-        the loader's plugin directory; enable/settings choices are written
-        to its plugins.json. The runtime rewrites plugins.json and may
-        replace linked plugin files with downloaded updates at runtime —
-        the next home-manager activation restores the declared state.
+        Sunbird plugins by name (off unless enabled). Enabled plugins'
+        bundles are linked into the loader's plugin directory; enable/
+        settings choices are written to its plugins.json. The runtime
+        rewrites plugins.json and may replace linked plugin files with
+        downloaded updates at runtime — the next home-manager activation
+        restores the declared state.
       '';
     };
   };
@@ -88,14 +89,17 @@ in
 
     xdg.dataFile =
       let
-        enabled = lib.filter (n: cfg.plugins.${n}.enable == true) pluginNames;
-        disabled = lib.filter (n: cfg.plugins.${n}.enable == false) pluginNames;
+        enabled = lib.filter (n: cfg.plugins.${n}.enable) pluginNames;
+        disabled = lib.filter (n: !cfg.plugins.${n}.enable) pluginNames;
         settings = lib.filterAttrs (_: s: s != { }) (
-          lib.genAttrs pluginNames (n: cfg.plugins.${n}.settings)
+          lib.genAttrs enabled (n: cfg.plugins.${n}.settings)
         );
 
-        pluginFiles = lib.genAttrs (map (p: "discord-phoenix/sunbird/plugins/${p.name}.${p.format}") pluginsList) (
-          path: {
+        pluginFiles = lib.genAttrs (
+          map (p: "discord-phoenix/sunbird/plugins/${p.name}.${p.format}") (
+            lib.filter (p: cfg.plugins.${p.name}.enable) pluginsList
+          )
+        ) (path: {
             source = "${sunbird.plugins}/${lib.removePrefix "discord-phoenix/sunbird/plugins/" path}";
           }
         );
