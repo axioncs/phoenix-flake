@@ -57,10 +57,11 @@ let
   };
 
   desktopItem = makeDesktopItem {
-    name = "discord-phoenix";
+    name = "com.discord.libdiscord";
     desktopName = "Discord Phoenix";
     exec = "discord-phoenix %U";
-    icon = "discord";
+    icon = "com.discord.libdiscord";
+    startupWMClass = "com.discord.libdiscord";
     categories = [
       "Network"
       "InstantMessaging"
@@ -138,6 +139,8 @@ buildFHSEnv {
   extraInstallCommands = ''
     mkdir -p "$out/share"
     cp -r ${desktopItem}/share/applications "$out/share/"
+    mkdir -p "$out/share/icons/hicolor/256x256/apps"
+    cp ${./com.discord.libdiscord.png} "$out/share/icons/hicolor/256x256/apps/com.discord.libdiscord.png"
   '';
 
   meta = {
