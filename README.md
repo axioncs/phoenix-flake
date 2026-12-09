@@ -4,6 +4,8 @@ Unofficial Nix flake for Discord Phoenix on NixOS (`x86_64-linux`), repackaged f
 
 Tracks the **canary** channel. A daily GitHub Action bumps `version.json` after a successful build.
 
+At build time, `patch-gate.js` patches the client access gate in the unwrapped binary (access read returns 2, `client_access::enforced` returns false), located by unique byte patterns with assertions — a pattern break fails the build instead of shipping a gated client. Verified on canary 2.0.101012 and 2.0.101172.
+
 ## Usage
 
 ```nix

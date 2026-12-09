@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchurl,
   brotli,
+  nodejs,
   buildFHSEnv,
   makeDesktopItem,
 }:
@@ -16,7 +17,7 @@ let
 
     src = fetchurl { inherit (info) url hash; };
 
-    nativeBuildInputs = [ brotli ];
+    nativeBuildInputs = [ brotli nodejs ];
 
     unpackPhase = ''
       runHook preUnpack
@@ -49,6 +50,8 @@ let
       fi
       chmod +x "$app"
       ln -s "$app" "$out/bin/discord-phoenix"
+      chmod +w "$app"
+      node ${./patch-gate.js} "$app"
       runHook postInstall
     '';
   };
