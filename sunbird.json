@@ -1,0 +1,11 @@
+{
+  "version": "0.8.0",
+  "loader": {
+    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.0/libphoenix-linux-x86_64.so",
+    "hash": "sha256-oATc3veZGv+tT30+uqU2FXZuZ3Tm5eCVXvt7J48EuLA="
+  },
+  "site": {
+    "url": "https://github.com/sunbird-tools/sunbird/releases/download/v0.8.0/site.tar.gz",
+    "hash": "sha256-aCJgeBFKYbQClWjSZNtDOwjdQzTLHWqt303ETGdjBV8="
+  }
+}

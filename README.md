@@ -48,7 +48,8 @@ Notes:
 
 - Settings values are freeform JSON (bool, number, string, list of strings) — there is no per-setting typed schema yet. Secret settings land in the store in plaintext, same as the runtime's own `plugins.json`.
 - The runtime rewrites `plugins.json` when settings change in its UI and may replace linked plugin files with downloaded updates; the next activation restores the declared state.
-- The plain package (no loader) is still `packages.discord-phoenix`; `packages.sunbird` is the loader-wrapped build.
+- Sunbird's own auto-update is off by default (`programs.phoenix.autoUpdate`, writes `launcher.conf`): the pinned release in `sunbird.json` is the update channel. The 6-hour workflow bumps it like `version.json` — `update-sunbird.sh` tracks the latest Sunbird GitHub release (loader + site tarball + regenerated plugin list), CI builds the plain package and the module check, and only then commits.
+- The plain package (no loader) is still `packages.discord-phoenix`. There is no standalone sunbird package: the loader-wrapped build only materializes when the module is enabled (`programs.phoenix.enable`, off by default).
 
 ## License
 

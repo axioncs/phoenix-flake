@@ -7,18 +7,20 @@
 }:
 
 let
-  # Bump together: loader version, site tarball, and plugins-list.json
-  # (plugins/index.json from the site tarball) come from the same release.
-  version = "0.8.0";
+  # Bumped by update-sunbird.sh (CI, every 6 hours alongside version.json):
+  # loader + site tarball of the pinned Sunbird release. plugins-list.json
+  # is regenerated from the same release's plugins/index.json.
+  info = builtins.fromJSON (builtins.readFile ./sunbird.json);
+  inherit (info) version;
 
   loader = fetchurl {
-    url = "https://github.com/sunbird-tools/sunbird/releases/download/v${version}/libphoenix-linux-x86_64.so";
-    hash = "sha256-oATc3veZGv+tT30+uqU2FXZuZ3Tm5eCVXvt7J48EuLA=";
+    url = info.loader.url;
+    hash = info.loader.hash;
   };
 
   site = fetchurl {
-    url = "https://github.com/sunbird-tools/sunbird/releases/download/v${version}/site.tar.gz";
-    hash = "sha256-aCJgeBFKYbQClWjSZNtDOwjdQzTLHWqt303ETGdjBV8=";
+    url = info.site.url;
+    hash = info.site.hash;
   };
 
   # Every bundled plugin file (<name>.wasm / <name>.js) from the site tarball.

@@ -52,6 +52,16 @@ in
       description = "The discord-phoenix package with the Sunbird loader preloaded.";
     };
 
+    autoUpdate = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Let Sunbird download a newer loader/plugins itself at launch
+        (launcher.conf auto_update). Off by default: the pinned release in
+        this flake (sunbird.json, bumped by CI) is the update channel.
+      '';
+    };
+
     plugins = mkOption {
       type = types.submodule {
         options = lib.genAttrs pluginNames (name:
@@ -95,6 +105,7 @@ in
         "discord-phoenix/sunbird/plugins.json".text = builtins.toJSON {
           inherit enabled disabled settings;
         };
+        "discord-phoenix/sunbird/launcher.conf".text = "auto_update=${lib.boolToString cfg.autoUpdate}\n";
       };
   };
 }
